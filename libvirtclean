@@ -1,0 +1,15 @@
+#!/bin/bash
+set -eu
+
+if [ "$(id -u)" -ne 0 ]; then
+        echo 'This script must be run by root' >&2
+        exit 1
+fi
+
+for image in /var/lib/libvirt/images/*.img
+do
+  if ! grep -qR "${image}" /etc/libvirt
+  then
+    virsh vol-delete "${image}"
+  fi
+done
