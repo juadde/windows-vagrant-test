@@ -8,4 +8,5 @@ Vagrant.configure("2") do |config|
     lb.memory = "4096"
     lb.cpus = "2"
   end
+  config.vm.provision "shell", inline: "tzutil /s 'Romance Standard Time'"
 end
