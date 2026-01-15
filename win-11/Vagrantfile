@@ -1,0 +1,11 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "Kppqju77/windows-11-fr-input"
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+  config.vm.provider "libvirt" do |lb|
+    lb.memory = "4096"
+    lb.cpus = "2"
+  end
+end
